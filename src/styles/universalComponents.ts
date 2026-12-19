@@ -1,6 +1,22 @@
 import styled, { createGlobalStyle, css } from 'styled-components';
 
 /* --------------------------------------------------------------------------
+   Tipagem Genérica de Modificadores Visuais (StyledUI)
+   -------------------------------------------------------------------------- */
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+
+export interface StyledUI {
+  $variant?: ButtonVariant;
+  $active?: boolean;
+  $disabled?: boolean;
+  $interactive?: boolean;
+  $horizontal?: boolean;
+  $clickable?: boolean;
+  $columns?: number;
+  $gap?: string;
+}
+
+/* --------------------------------------------------------------------------
    1. Global Style (@layer reset, theme, base)
    -------------------------------------------------------------------------- */
 export const UniversalGlobalStyle = createGlobalStyle`
@@ -255,7 +271,7 @@ export const NavList = styled.ul`
   list-style: none;
 `;
 
-export const NavLink = styled.a`
+export const NavLink = styled.a<StyledUI>`
   color: var(--ui-text-primary);
   cursor: pointer;
   transition: color var(--ui-transition);
@@ -317,7 +333,7 @@ const gridThreeColumns = css`
   }
 `;
 
-export const Grid = styled.section`
+export const Grid = styled.section<StyledUI>`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: var(--ui-space-md);
@@ -361,7 +377,7 @@ export const CardDescription = styled.p`
   color: var(--ui-text-secondary);
 `;
 
-export const CardHighlight = styled.span`
+export const CardHighlight = styled.span<StyledUI>`
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--ui-accent-highlight);
@@ -385,7 +401,7 @@ export const CardHighlight = styled.span`
     `}
 `;
 
-export const CardLayout = styled.div`
+export const CardLayout = styled.div<StyledUI>`
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -425,7 +441,7 @@ export const CardLayout = styled.div`
     `}
 `;
 
-export const Card = styled.article`
+export const Card = styled.article<StyledUI>`
   container: ui-card / inline-size;
   display: flex;
   flex-direction: column;
@@ -627,7 +643,7 @@ const buttonVariants = {
   `,
 };
 
-export const Button = styled.button`
+export const Button = styled.button<StyledUI>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -653,13 +669,13 @@ export const Button = styled.button`
 /* --------------------------------------------------------------------------
    5. Auxiliares de Layout e Acessibilidade
    -------------------------------------------------------------------------- */
-export const Stack = styled.div`
+export const Stack = styled.div<StyledUI>`
   display: flex;
   flex-direction: column;
   gap: ${({ $gap }) => $gap || 'var(--ui-space-md)'};
 `;
 
-export const Cluster = styled.div`
+export const Cluster = styled.div<StyledUI>`
   display: flex;
   flex-wrap: wrap;
   align-items: center;

@@ -1,8 +1,8 @@
-import type { Book } from '../../types/book';
-import { Card, CardBody, CardTitle, CardDescription, CardHighlight, Button, Input } from '../../styles/universalComponents.js';
+import type { Book, RegisteredBook } from '../../types/book';
+import { Card, CardBody, CardTitle, CardDescription, CardHighlight, Button, Input } from '../../styles/universalComponents';
 import { useState } from 'react';
 
-export function BookItem({ book, deletar, editar }: { book: Book, deletar: (id: string) => void, editar: (id: string, updatedBook: Book) => void }) {
+export function BookItem({ book, deletar, editar }: { book: RegisteredBook, deletar: (id: string) => void, editar: (id: string, updatedBook: Book) => void }) {
     const [isEditing, setIsEditing] = useState(false);
     const [title, setTitle] = useState(book.title);
     const [author, setAuthor] = useState(book.author);
@@ -29,16 +29,16 @@ export function BookItem({ book, deletar, editar }: { book: Book, deletar: (id: 
         <Card>
             {!isEditing ? <CardBody>
                 <CardTitle>{book.title}</CardTitle>
-                <CardDescription>Author: {book.author}</CardDescription>
-                <CardHighlight>{book.status ? 'Available' : 'Not Available'}</CardHighlight>
-                <Button $variant='secondary' onClick={() => setIsEditing(true)}>Edit</Button>
-                <Button $variant='danger' onClick={() => deletar(book._id)}>Delete</Button>
+                <CardDescription>Autor: {book.author}</CardDescription>
+                <CardHighlight>{book.status ? 'Lido' : 'Não lido'}</CardHighlight>
+                <Button $variant='secondary' onClick={() => setIsEditing(true)}>Editar</Button>
+                <Button $variant='danger' onClick={() => deletar(book._id)}>Excluir</Button>
             </CardBody> :
                 <CardBody>
-                    <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder='title' />
-                    <Input value={author} onChange={(e) => setAuthor(e.target.value)} placeholder='author' />
-                    <CardHighlight $clickable onClick={() => setStatus(!status)}>{status ? 'Available' : 'Not Available'}</CardHighlight>
-                    <Button $variant='primary' onClick={() => salvar()}>salvar</Button>
+                    <Input value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)} placeholder='Título' />
+                    <Input value={author} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAuthor(e.target.value)} placeholder='Autor' />
+                    <CardHighlight $clickable onClick={() => setStatus(!status)}>{status ? 'Lido' : 'Não lido'}</CardHighlight>
+                    <Button $variant='primary' onClick={() => salvar()}>Salvar</Button>
                     <Button $variant='danger' onClick={() => cancelarEdicao()}>Cancelar</Button>
                 </CardBody>}
         </Card>

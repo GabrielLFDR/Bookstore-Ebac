@@ -28,13 +28,42 @@ Antes de começar, você vai precisar ter instalado em sua máquina:
 
 
 
+## Configuração da API (MockAPI)
+
+Este projeto consome uma API REST hospedada no [MockAPI](https://mockapi.io/). Para rodar o projeto com a sua própria base de testes:
+
+1. Acesse [mockapi.io](https://mockapi.io/), faça login e crie um novo projeto (com o prefixo `/api`, por exemplo).
+2. Dentro do projeto, clique em New Resource e crie um recurso chamado `books`.
+3. Configure o Schema com os seguintes campos (compatíveis com `src/types/book.ts`):
+   - `_id`: tipo `Object ID` (renomeie o campo padrão `id` do MockAPI para `_id`)
+   - `title`: tipo `String`
+   - `author`: tipo `String`
+   - `status`: tipo `Boolean`
+4. Salve o recurso e copie o endpoint gerado (ex.: `https://<seu-projeto>.mockapi.io/api/books`).
+5. Crie um arquivo `.env` na raiz do projeto (baseado no `.env.example`) e cole a URL:
+   ```env
+   VITE_API_URL=https://<seu-projeto>.mockapi.io/api/books
+   ```
+
+### Operações utilizadas pela aplicação
+- `GET /books` — lista todos os livros cadastrados
+- `POST /books` — cadastra um novo livro
+- `PUT /books/:_id` — atualiza título, autor ou status de um livro
+- `DELETE /books/:_id` — remove um livro
+
+
 ## Instalação e Execução
 
 1. Instale as dependências:
+   ```bash
+   npm install
+   ```
 
+2. Configure a URL da sua API no arquivo `.env` conforme a seção acima.
 
-2. Configure a URL da sua API no arquivo `.env`:
-   
-   VITE_API_URL=https://sua-api.mockapi.io/api/books
+3. Execute o projeto em modo de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
 
 Desenvolvido por Gabriel Reis — Exercício EBAC.

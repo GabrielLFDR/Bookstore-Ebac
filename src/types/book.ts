@@ -1,6 +1,9 @@
 export type Book = {
-    _id?: string;
     title: string;
     author: string;
     status: boolean;
+}
+
+export type RegisteredBook = Book & {
+    _id: string;
 }

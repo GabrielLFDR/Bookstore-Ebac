@@ -1,33 +1,36 @@
-import type { Book } from '../../types/book';
-import { Grid } from '../../styles/universalComponents.js';
-import { BookItem } from '../BookItem/index.js';
+import type { Book, RegisteredBook } from '../../types/book';
+import { Grid } from '../../styles/universalComponents';
+import { BookItem } from '../BookItem';
 
-export function BookList({ books, apiUrl, setBooks }: { books: Book[], apiUrl: string, setBooks: React.Dispatch<React.SetStateAction<Book[]>> }) {
+export function BookList({ books, apiUrl, setBooks }: { books: RegisteredBook[], apiUrl: string, setBooks: React.Dispatch<React.SetStateAction<RegisteredBook[]>> }) {
 
-    const deletar = (id: string) => {
+    const deletar = async (id: string) => {
         try {
-            fetch(apiUrl + '/' + id, {
+            await fetch(apiUrl + '/' + id, {
                 method: 'DELETE',
-            }).then(response => response.json()).then(data => {
-                setBooks((prevBooks) => prevBooks.filter((book) => book._id !== data._id));
-            })
-        }
+            }).then(response => {
+                if (!response.ok) { throw new Error('Erro ao deletar livro') }
+                setBooks((prevBooks) => prevBooks.filter((book) => book._id !== id))
+            })}
         catch (error) {
             console.log(error)
         }
 
     }
-    const editar = (id: string, updatedBook: Book) => {
+    const editar = async (id: string, updatedBook: Book) => {
+        const changedBook: RegisteredBook = { _id:id, ...updatedBook }
         try {
-            fetch(apiUrl + '/' + id, {
+            await fetch(apiUrl + '/' + id, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify(updatedBook),
-            }).then(response => response.json()).then(data => {
-                setBooks((prevBooks) => prevBooks.map((book) => book._id === data._id ? data : book));
+            }).then(response => {
+                if (!response.ok) { throw new Error('Erro ao editar livro') }
+                setBooks((prevBooks) => prevBooks.map((book) => book._id === id ? changedBook : book));
             })
+
         }
         catch (error) {
             console.log(error)
